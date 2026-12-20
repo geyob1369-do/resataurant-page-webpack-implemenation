@@ -10,6 +10,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "css-loader": "^7.1.5",
+    "style-loader": "^4.0.0",
     "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3"
   }

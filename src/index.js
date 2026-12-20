@@ -1,1 +1,3 @@
-console.log("helo webpack")
+import "./style.css";
+
+console.log("webpack loaders are working")
