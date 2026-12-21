@@ -22,6 +22,14 @@ export default { //export instructions for webpack
     module: {//configures how modules are handled
     rules: [//defines processing rules
         {
+            test: /\.(png|svg|jpg|jpeg|gif)$/i,
+            type: "asset/resource",
+            /*
+            type - tell webpack how to process matching files
+            asset/resources- emit the image as a separate file and exports its URL
+            */
+        },
+        {
             test: /\.css$/,
             use: ["style-loader", "css-loader"],
         },
