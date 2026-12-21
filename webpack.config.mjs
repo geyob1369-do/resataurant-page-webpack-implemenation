@@ -19,6 +19,14 @@ export default { //export instructions for webpack
         path: path.resolve(__dirname, "dist"),
         //path.resolve() creates an absolute path to the output directory.
     },
+    devtool: "eval-source-map"
+    ,
+    /*devtool: "eval-source-map" enables source maps, making debugging easier by helping you trace bundled code back to your original source files.*/
+    devServer: {
+    static: "./dist",//tells the server where your HTML files are.
+    watchFiles: ["./src/**/*"],
+    /*watchFiles tells the dev server to watch files inside src and reload the page when they change. */
+},
     module: {//configures how modules are handled
     rules: [//defines processing rules
         {
