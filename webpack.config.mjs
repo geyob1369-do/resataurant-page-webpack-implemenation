@@ -8,39 +8,37 @@ const __dirname = path.dirname(__filename);
 // path.dirname -- extracts the directory from a file path
 
 export default { //export instructions for webpack
-    entry: "./src/index.js",/*This tells Webpack:
+    entry: "./src/index.html",/*This tells Webpack:
     "Start analyzing my application from src/index.js.
     it starts discovering dependency graph .. to find the dependence b/n modules"
     */
     mode:"development",
+   output: {
+    filename: "bundle.js", // Sets the name of the generated JavaScript bundle.
+    path: path.resolve(__dirname, "dist"), // Sets the absolute output directory.
+    module: true, // Tells Webpack to generate the output bundle as an ES module.
+    clean: true, // Clears old files from dist before generating new output.
+},
 
-    output: {//This tells Webpack where to save the generated bundle
-        filename: "bundle.js",//The generated file will be called bundle.js.
-        path: path.resolve(__dirname, "dist"),
-        //path.resolve() creates an absolute path to the output directory.
-    },
+module: {
+    rules: [ // Defines rules for processing different types of files.
+        {
+            test: /\.(png|svg|jpg|jpeg|gif)$/i, // Matches image files with these extensions.
+            type: "asset/resource", // Emits each image as a separate file and exports its URL.
+        },
+        {
+            test: /\.css$/, // Matches files ending in .css.
+            use: ["style-loader", "css-loader"], // Processes CSS imports and injects CSS into the page.
+        },
+    ],
+},
     devtool: "eval-source-map"
     ,
     /*devtool: "eval-source-map" enables source maps, making debugging easier by helping you trace bundled code back to your original source files.*/
     devServer: {
     static: "./dist",//tells the server where your HTML files are.
-    watchFiles: ["./src/**/*"],
+    watchFiles: ["./src/index.html"],
     /*watchFiles tells the dev server to watch files inside src and reload the page when they change. */
 },
-    module: {//configures how modules are handled
-    rules: [//defines processing rules
-        {
-            test: /\.(png|svg|jpg|jpeg|gif)$/i,
-            type: "asset/resource",
-            /*
-            type - tell webpack how to process matching files
-            asset/resources- emit the image as a separate file and exports its URL
-            */
-        },
-        {
-            test: /\.css$/,
-            use: ["style-loader", "css-loader"],
-        },
-    ],
-},
+   
 };
