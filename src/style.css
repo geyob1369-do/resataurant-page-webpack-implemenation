@@ -1,7 +1,44 @@
-body {
-    background-color: rgb(230, 181, 173);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-h1 {
-    color: darkblue;
+nav{
+    display: flex;
+    gap: 12px;
+    padding: 8px;
+    justify-content: center;
+    background-color: rgb(121, 111, 131);
+}
+button{
+    width: 100px;
+    height: 50px;
+    font-size: 2em;
+    background-color: beige;
+    border: 2px solid rgb(190, 163, 163);
+    border-radius: 12px;
+    font-family: 'Bebas Neue',Roboto;
+    
+}
+button:hover{
+    color: rgb(255, 233, 233);
+    background-color: blueviolet;
+}
+#content{
+    height:100vh ;
+    width: 100vw;
+    margin: auto;
+    padding: 20px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background:url(images/r.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: rgb(255, 255, 255);
+    font-family: 'Bebas Neue',Roboto;
+    font-size: 1.2em;
 }
